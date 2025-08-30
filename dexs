@@ -1,0 +1,36 @@
+import React, { useState } from 'react';
+import './App.css';
+
+function App() {
+  const [weight, setWeight] = useState('');
+  const [tolerance, setTolerance] = useState('beginner');
+  const [dosage, setDosage] = useState(null);
+
+  const calculateDosage = () => {
+    const baseDosage = weight * (tolerance === 'beginner' ? 0.05 : tolerance === 'intermediate' ? 0.1 : 0.2); // Example: mg THC per kg
+    setDosage(baseDosage.toFixed(1));
+  };
+
+  return (
+    <div className="App">
+      <h1>Edibles Dosage Calculator</h1>
+      <label>
+        Weight (kg):
+        <input type="number" value={weight} onChange={(e) => setWeight(e.target.value)} />
+      </label>
+      <label>
+        Tolerance:
+        <select value={tolerance} onChange={(e) => setTolerance(e.target.value)}>
+          <option value="beginner">Beginner</option>
+          <option value="intermediate">Intermediate</option>
+          <option value="advanced">Advanced</option>
+        </select>
+      </label>
+      <button onClick={calculateDosage}>Calculate</button>
+      {dosage && <p>Recommended Dosage: {dosage} mg THC</p>}
+      <p><strong>Disclaimer:</strong> Consult a professional before consuming edibles.</p>
+    </div>
+  );
+}
+
+export default App;
